@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Charcoal canvas */
+  --color-ink-950: #08080a;
+  --color-ink-900: #0c0c0f;
+  --color-ink-850: #101014;
+  --color-ink-800: #141419;
+  --color-ink-700: #1c1c23;
+  --color-ink-600: #2a2a33;
+
+  /* Copper accent */
+  --color-copper-200: #ffd4b8;
+  --color-copper-300: #ffb085;
+  --color-copper-400: #ff8f52;
+  --color-copper-500: #f26a21;
+  --color-copper-600: #d4551a;
+  --color-copper-700: #a83f10;
+
+  /* Warm off-white ink */
+  --color-bone-50: #f7f2eb;
+  --color-bone-100: #ece6dc;
+  --color-bone-200: #d6cfc3;
+  --color-bone-300: #b8b1a5;
+  --color-bone-400: #9a9387;
+  --color-bone-500: #837c71;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-marquee: marquee 44s linear infinite;
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+
+  /* Elevation */
+  --shadow-card: 0 30px 80px -28px rgba(0, 0, 0, 0.85),
+    0 0 70px -30px rgba(242, 106, 33, 0.4);
+  --shadow-chip: 0 20px 50px -20px rgba(0, 0, 0, 0.9);
+  --shadow-copper: 0 14px 34px -14px rgba(242, 106, 33, 0.55);
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+
+/* Faint engineering-notebook grid, fading out toward the edges */
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(247, 242, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 242, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(247, 242, 235, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 242, 235, 0.065) 1px, transparent 1px);
+  background-size:
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    160px 160px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 42%,
+    black 15%,
+    transparent 78%
+  );
+}
+
+@utility noise-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility edge-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    background-color: var(--color-ink-950);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-ink-950);
+    color: var(--color-bone-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-copper-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper-400);
+    outline-offset: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-ink-600);
+    border: 3px solid var(--color-ink-950);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #3a3a46;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .animate-marquee {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+}
